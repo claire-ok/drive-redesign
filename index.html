@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Handoff · Redesign Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SCENE 1 · GEMINI CHAT ============ -->
+<section id="gemini" class="scene on">
+  <aside class="g-rail">
+    <div class="g-ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+    <div class="g-ico"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></div>
+    <div class="g-rail-spacer"></div>
+    <div class="g-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div>
+  </aside>
+  <main class="g-main">
+    <header class="g-top">
+      <div class="g-brand">Gemini <span class="g-caret">▾</span></div>
+      <div class="g-avatar">Y</div>
+    </header>
+    <div class="g-scroll" id="gScroll">
+      <div class="g-col" id="gLog">
+        <div class="g-hello" id="gHello"><span class="grad">Hello, Y</span><br><span class="sub">Let's walk through the Drive redesign.</span></div>
+      </div>
+      <div class="g-pad"></div>
+    </div>
+    <div class="g-inputwrap">
+      <div class="g-input">
+        <span class="g-ph">Ask Gemini</span>
+        <div class="g-input-row">
+          <span class="g-chipbtn">＋</span><span class="g-chipbtn txt">Tools</span>
+          <span class="g-flex"></span>
+          <span class="g-chipbtn"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ============ SCENE 2 · OFF-WHITE STAGE ============ -->
+<section id="stage" class="scene">
+  <header class="st-head">
+    <div class="st-phase"><span class="st-chip" id="phaseChip">Today</span><span class="st-cap" id="caption"></span></div>
+    <div class="st-stats" id="stats">
+      <div class="stat"><b id="statSwitch">0</b><span>app switches</span></div>
+      <div class="stat"><b id="statMsg">0</b><span>follow-up messages</span></div>
+    </div>
+  </header>
+  <div class="mac-wrap" id="macWrap"></div>
+  <div class="mobile" id="mobile">
+    <div class="mob-row">
+      <figure><img src="img/M1.png" alt="Mobile file list"><figcaption><b>M1</b> File list</figcaption></figure>
+      <figure><img src="img/M2.png" alt="Mobile group panel"><figcaption><b>M2</b> Group panel</figcaption></figure>
+      <figure><img src="img/M3.png" alt="Mobile file panel"><figcaption><b>M3</b> File panel</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="progress"><i id="progBar"></i></div>
+<div class="hint" id="hint"><kbd>Space</kbd> next · <kbd>←</kbd> back</div>
+
+<script src="app.js"></script>
+</body>
+</html>
