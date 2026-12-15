@@ -242,7 +242,7 @@ const OLD_ROWS = [
   { ic: PDF, n: 'Q4 report_v2.pdf', who: ['lk', 'LK', 'Leo K.'], d: 'Dec 2, 2026', s: '1.1 MB' },
 ];
 function oldDrive() {
-  return `<div class="app" data-k="drive"><img src="img/R1.png" alt="" style="position:absolute;inset:0" draggable="false">
+  return `<div class="app" data-k="drive"><img src="img/R1.png" alt="" style="position:absolute;left:0;top:0;width:1512px;height:861px" draggable="false">
     <div class="od">
       <div class="od-chips"><span class="od-chip">Type</span><span class="od-chip">People</span><span class="od-chip">Modified</span><span class="od-chip">Source</span></div>
       <div class="od-head"><span>Name</span><span>Shared by</span><span id="odDateH">Date shared ↓</span><span>File size</span><span></span></div>
