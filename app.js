@@ -107,6 +107,12 @@ const CHAT = [
     b: `<p>Each session counted what people <b>did and asked</b>, not only which option they preferred. Two behaviours showed up in every session.</p>
     <div class="ig">
       <div class="lab">Usability tests · lo-fi and mid-fi · 3 people each</div>
+      <div class="shots">
+        <figure><img src="img/midfi-sender-note.png" alt="Mid-fi sender: note with mentions and checklist"><figcaption>Sender · note and checklist</figcaption></figure>
+        <figure><img src="img/midfi-receiver-list.png" alt="Mid-fi receiver: shared file list"><figcaption>Receiver · file list</figcaption></figure>
+        <figure><img src="img/midfi-receiver-panel.png" alt="Mid-fi receiver: file panel with note"><figcaption>Receiver · file panel</figcaption></figure>
+      </div>
+      <div class="shots-cap">Mid-fi prototype used in testing · Nov. 25–29, 2026</div>
       <table class="tbl">
         <tr><th>Behaviour</th><th>Lo-fi</th><th>Mid-fi</th><th>Hi-fi change</th></tr>
         <tr><td>Asked where a tag came from</td><td class="c">3 of 3</td><td class="c">3 of 3</td><td>Tags are typed by the sender in the share dialog; the panel shows who they're from.</td></tr>
@@ -117,7 +123,9 @@ const CHAT = [
         <div class="box ins"><div class="lab">Insight 2 · Control</div><h4>People want their own done state, but not a risky one.</h4></div>
         <div class="box ins"><div class="lab">Insight 3 · Granularity</div><h4>Instructions belong to the group, exceptions to the file.</h4></div>
       </div>
-    </div>
+    </div>` },
+  { u: "What did I change after the mid-fi test?",
+    b: `<p>Each piece of mid-fi feedback pointed to a decision. Here's what the hi-fi design finally did.</p>
     <div class="ig">
       <div class="lab">Mid-fi feedback → hi-fi decisions</div>
       <div class="grid3 dec">

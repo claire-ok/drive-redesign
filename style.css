@@ -101,7 +101,7 @@ svg{display:block}
 .col .arrow{text-align:center;color:#9aa0a6;margin:6px 0}
 .col .sol{color:#d93025;font-weight:600;font-size:13px}
 .tbl{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tbl th{background:#f3f4f6;text-align:left;font-weight:500;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#5f6368;padding:9px 12px}
+.tbl th{white-space:nowrap;background:#f3f4f6;text-align:left;font-weight:500;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#5f6368;padding:9px 12px}
 .tbl td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 .tbl td.c{font-weight:700;white-space:nowrap}
 .ins h4{font-size:15px}
@@ -335,3 +335,9 @@ svg{display:block}
 .hint{position:fixed;right:20px;bottom:14px;z-index:100;font:12px Inter,sans-serif;color:#8a8a8a;transition:opacity .6s}
 .hint kbd{font:600 11px Inter,sans-serif;border:1px solid #ccc;border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:#fff;color:#444}
 .hint.dim{opacity:.35}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.shots figure{margin:0}
+.shots img{width:100%;aspect-ratio:1512/861;display:block;border:1px solid var(--line);border-radius:8px}
+.shots figcaption{font-size:12px;color:#5f6368;margin-top:4px}
+.shots-cap{font-size:11px;color:#80868b;margin-bottom:14px}
