@@ -131,7 +131,7 @@ const CHAT = [
       <div class="grid3 dec">
         <div><q>The toggle may get clicked by mistake.</q><div class="from"><span class="tiny">At mid-fi</span>Remove the toggle</div><div class="to"><span class="tiny">Final in hi-fi</span><b>Keep it, inside the open panel</b></div></div>
         <div><q>The note has a checklist, so no toggle needed.</q><div class="from"><span class="tiny">At mid-fi</span>Read-only “1/2 done”</div><div class="to"><span class="tiny">Final in hi-fi</span><b>No progress in the list</b></div></div>
-        <div><q>The note says it all, hide access.</q><div class="from" style="background:#c9f1dc"><span class="tiny">At mid-fi</span>Keep, make it quieter</div><div class="to"><span class="tiny">Final in hi-fi</span><b>Grey text with an icon</b></div></div>
+        <div><q>The note says it all, hide access.</q><div class="from"><span class="tiny">At mid-fi</span>Keep, make it quieter</div><div class="to"><span class="tiny">Final in hi-fi</span><b>Grey text with an icon</b></div></div>
       </div>
     </div>` },
   { u: "Great. Can you show me the redesign?",
