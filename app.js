@@ -382,16 +382,50 @@ function showAnn(mac, g, on = true) { $$(`.ann[data-g="${g}"]`, mac).forEach(a =
 function clearAnn(mac) { $$('.ann', mac).forEach(a => a.classList.remove('on')); }
 
 /* ---------- Mac 2: redesign frames ---------- */
-const FRAMES = ['S1', 'S2', 'S2b', 'S3', 'S4', 'R1', 'R2', 'R2b', 'R3', 'R4', 'R5', 'R5b', 'R5c', 'R5d', 'R6'];
+const FRAMES = ['S1', 'S2', 'S2b', 'S3', 'S4', 'R1', 'R2', 'R2b', 'R3', 'R4', 'R5', 'R5b', 'R5d', 'R6'];
 function newDrive() {
-  return `<div class="app" data-k="drive">${FRAMES.map(f => `<img class="frame" data-f="${f}" src="img/${f}.png" alt="${f}" draggable="false">`).join('')}</div>`;
+  return `<div class="app" data-k="drive">${FRAMES.map(f => `<div class="frame" data-f="${f}"><img src="img/${f}.png" alt="${f}" draggable="false"></div>`).join('')}</div>`;
 }
 let ZF = 1;
-async function frame(mac, f) {
-  const cur = $$('.frame.on', mac), nx = $(`.frame[data-f="${f}"]`, mac);
+const frEl = (mac, f) => $(`.frame[data-f="${f}"]`, mac);
+/* show frame f; o.setup(fr) adds masks before it appears; o.rise = [x,y,w,h] slides that region in */
+async function frame(mac, f, o = {}) {
+  const cur = $$('.frame.on', mac), nx = frEl(mac, f), app = nx.parentElement;
+  if (o.setup) o.setup(nx);
+  let r = null;
+  if (o.rise && !FAST) {
+    const [x, y, w, hh] = o.rise;
+    r = h(`<div class="rise" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;opacity:0;transform:translate(${o.dx || 0}px,${o.dy || 0}px) scale(${o.s || 1})"><img src="img/${f}.png" alt="" style="left:${-x}px;top:${-y}px"></div>`);
+    app.appendChild(r); r.getBoundingClientRect();
+    r.style.opacity = 1; r.style.transform = 'none';
+  }
   nx.style.zIndex = ++ZF; nx.classList.add('on');
-  await wait(400);
+  await wait(r ? 620 : 460);
   cur.forEach(c => c !== nx && c.classList.remove('on'));
+  if (r) r.remove();
+}
+/* white (or borrowed-from-another-frame) patch that hides part of a frame */
+function mk(fr, x1, y1, x2, y2, src) {
+  const bg = src ? `background:url(img/${src}.png) ${-x1}px ${-y1}px/1512px 861px no-repeat` : 'background:#fff';
+  const d = h(`<div class="mk" style="left:${x1}px;top:${y1}px;width:${x2 - x1}px;height:${y2 - y1}px;${bg}"></div>`);
+  fr.appendChild(d); return d;
+}
+/* typed text layer; (x, capTop) = where the text's capitals start in the frame */
+function tx(fr, x, capTop, cls = '') {
+  const d = h(`<div class="tx ${cls}" style="left:${x}px;top:${capTop - 5}px"><span class="t"></span><span class="car"></span></div>`);
+  fr.appendChild(d); return d;
+}
+async function typeText(el, text, cps = 22, onChar) {
+  const t = $('.t', el);
+  if (FAST) { t.textContent = text; onChar && onChar(el); return; }
+  for (let i = 1; i <= text.length; i++) {
+    t.textContent = text.slice(0, i); onChar && onChar(el);
+    await wait(1000 / cps * (text[i - 1] === ' ' ? 1.6 : 1) * (0.75 + Math.random() * 0.5));
+  }
+}
+function noCaret(el) { const c = $('.car', el); c && c.remove(); }
+function fade(...els) {
+  els.forEach(e => { if (!e) return; if (FAST) return e.remove(); e.classList.add('gone'); setTimeout(() => e.remove(), 400); });
 }
 
 /* ---------- stage UI ---------- */
@@ -440,7 +474,7 @@ function resetAll() {
   M2.classList.replace('hidden-up', 'hidden-over');
   wrap.append(M1, M2);
   setTab(M1, 'drive'); setTab(M2, 'drive');
-  $('.frame[data-f="S1"]', M2).classList.add('on');
+  frEl(M2, 'S1').classList.add('on');
   setMacScale();
   $('#mobile').classList.remove('on');
   $('#caption').textContent = ''; $('#phaseChip').textContent = 'Today'; $('#phaseChip').classList.remove('new');
@@ -558,21 +592,41 @@ S.push(async () => { // 16 · transition to redesign (sender)
   $('#statSwitch').textContent = 0; $('#statMsg').textContent = 0;
 });
 const fx = (x, y) => [x, y + CY];
-S.push(async () => { // 17 S2
+S.push(async () => { // 17 S2 · dialog, type tag + note, open mention list
   await caption('Tags for everyone, an @mention for each person.');
-  await click(M2, ...fx(426, 162)); await frame(M2, 'S2');
+  await click(M2, ...fx(426, 162));
+  const fr = frEl(M2, 'S2'); let m;
+  await frame(M2, 'S2', { setup: fr => { m = [mk(fr, 762, 376, 802, 399), mk(fr, 539, 455, 800, 482), mk(fr, 535, 508, 643, 563), mk(fr, 535, 563, 643, 604, 'S3')]; } });
+  await cursorTo(M2, ...fx(800, 387), 500);
+  const t1 = tx(fr, 765, 382); await typeText(t1, 'Urg', 9); noCaret(t1);
+  await click(M2, ...fx(700, 468), 500);
+  const t2 = tx(fr, 543, 462); await typeText(t2, 'Finish by each deadlines are priority!'); noCaret(t2);
+  await click(M2, ...fx(588, 588), 550);
+  fade(...m, t1, t2); await wait(350);
 });
-S.push(async () => { // 18 S2b
-  await caption('Mentioning Ami adds a checklist item for her.');
-  await click(M2, ...fx(584, 523)); await frame(M2, 'S2b');
+S.push(async () => { // 18 S2b · pick Ami, then add a checkbox
+  await caption('Mention Ami, then add a checklist item for her.');
+  let cb;
+  await click(M2, ...fx(584, 523));
+  await frame(M2, 'S2b', { setup: fr => { cb = mk(fr, 539, 509, 561, 531); } });
+  await click(M2, ...fx(698, 588), 650);
+  fade(cb); await wait(300);
 });
-S.push(async () => { // 19 S3
-  await caption('Tasks written, deadline turned on.');
-  await click(M2, ...fx(968, 355)); await frame(M2, 'S3');
+S.push(async () => { // 19 S3 · type the tasks, turn the deadline on
+  await caption('Tasks written, then the deadline turned on.');
+  const fr = frEl(M2, 'S3'); let m1, m2a, m2b, m3;
+  await frame(M2, 'S3', { setup: fr => { m1 = mk(fr, 562, 506, 706, 529); m2a = mk(fr, 539, 530, 561, 552); m2b = mk(fr, 562, 529, 746, 552); m3 = mk(fr, 858, 343, 992, 406, 'S2'); } });
+  await cursorTo(M2, ...fx(700, 518), 450);
+  const t1 = tx(fr, 566, 512); await typeText(t1, 'Check rows 12–20'); noCaret(t1);
+  await wait(200); fade(m2a); await wait(150);
+  const t2 = tx(fr, 566, 533); await typeText(t2, 'Update the summary tab'); noCaret(t2);
+  fade(m1, m2b, t1, t2); await wait(250);
+  await click(M2, ...fx(968, 355), 650);
+  fade(m3); await wait(350);
 });
 S.push(async () => { // 20 S4
   await caption('Shared — the context travels with the files.');
-  await click(M2, ...fx(958, 790)); await frame(M2, 'S4');
+  await click(M2, ...fx(958, 790)); await frame(M2, 'S4', { rise: [15, 793, 190, 52], dy: 24 });
 });
 S.push(async () => { // 21 receiver gets one Slack message
   hideCursor(M2);
@@ -590,38 +644,47 @@ S.push(async () => { // 21 receiver gets one Slack message
   await wait(500);
 });
 S.push(async () => { // 22 R1
-  $$('.frame', M2).forEach(f => f.classList.remove('on')); $('.frame[data-f="R1"]', M2).classList.add('on');
+  $$('.frame', M2).forEach(f => f.classList.remove('on')); frEl(M2, 'R1').classList.add('on');
   setTabTitle(M2, 'drive', 'Shared with me - Google Drive', '/drive/shared-with-me');
   await caption('Status, tags and deadline are readable before opening anything.');
   await click(M2, tabX(M2, 'drive'), TAB_Y); setTab(M2, 'drive'); countTo('statSwitch', 1);
 });
 const R = [
   ['R2', 798, 163, 'My tasks only — just what needs me.'],
-  ['R2b', 360, 259, 'The group panel: the note, my tasks and progress in one place.'],
+  ['R2b', 360, 259, 'The group panel: the note, my tasks and progress in one place.', { rise: [857, 143, 575, 685], dx: 48 }],
   ['R3', 1347, 269, 'Show everyone — Leo has already finished his part.'],
   ['R4', 410, 315, 'The file panel shows what changed after approval.'],
-  ['R5', 894, 476, 'Checking my task turns on Mark as done and offers to tell Jane.'],
+  ['R5', 894, 476, 'Checking my task turns on Mark as done and offers to tell Jane.', { rise: [872, 724, 545, 48], dy: 14 }],
   ['R5b', 1348, 581, 'Back to the group summary.'],
 ];
-R.forEach(([f, x, y, c]) => S.push(async () => { await caption(c); await click(M2, ...fx(x, y)); await frame(M2, f); }));
-S.push(async () => { // R5c teammate typing
+R.forEach(([f, x, y, c, o]) => S.push(async () => { await caption(c); await click(M2, ...fx(x, y)); await frame(M2, f, o); }));
+function mateAt(x, y, ms) {
+  const mate = $('.mate', M2);
+  mate.style.transitionDuration = FAST ? '0s' : `${ms}ms, .3s`;
+  mate.style.transform = `translate(${x}px, ${y}px)`;
+}
+S.push(async () => { // R5c · Jane types a new task live
   await caption('Jane adds a new task for Leo — live.');
+  hideCursor(M2);
   let mate = $('.mate', M2);
   if (!mate) { mate = h(`<div class="mate">${ARROW('#188038', '#fff')}<span>Jane A.</span></div>`); $('.screen', M2).appendChild(mate); }
-  mate.style.transitionDuration = '0s'; mate.style.transform = `translate(1180px, ${CY + 640}px)`; mate.getBoundingClientRect();
-  mate.classList.add('on'); mate.style.transitionDuration = FAST ? '0s' : '.9s, .3s';
-  mate.style.transform = `translate(1040px, ${CY + 528}px)`;
-  await wait(700); await frame(M2, 'R5c');
+  mateAt(1240, CY + 700, 0); mate.getBoundingClientRect(); mate.classList.add('on');
+  const fr = frEl(M2, 'R5d');
+  await frame(M2, 'R5d', { setup: fr => { fr._m = mk(fr, 914, 510, 1126, 534); } });
+  mateAt(922, CY + 522, 800); await wait(820);
+  const t = tx(fr, 918, 516, 'hl'); fr._t = t;
+  await typeText(t, 'Confirm the template of this file', 20, el => mateAt(918 + $('.t', el).offsetWidth + 4, CY + 522, 90));
 });
-S.push(async () => { // R5d
+S.push(async () => { // R5d · added
   await caption('Added — everyone sees the same checklist.');
-  const mate = $('.mate', M2); mate.style.transform = `translate(1124px, ${CY + 528}px)`;
-  await wait(500); await frame(M2, 'R5d');
+  const fr = frEl(M2, 'R5d'); fr._t && noCaret(fr._t);
+  fade(fr._m, fr._t);
+  mateAt(1250, CY + 610, 900); await wait(700);
 });
 S.push(async () => { // R6
   const mate = $('.mate', M2); mate && mate.classList.remove('on');
   await caption('All tasks done. The loop closes inside Drive.');
-  await click(M2, ...fx(899, 434)); await frame(M2, 'R6');
+  await click(M2, ...fx(899, 434)); await frame(M2, 'R6', { rise: [872, 760, 545, 54], dy: 14 });
 });
 S.push(async () => { // mobile
   hideCursor(M2); stats(false);
